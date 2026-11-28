@@ -364,6 +364,13 @@ footer.container { display: flex; flex-wrap: wrap; align-items: center; justify-
   .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .takeaway { flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; }
 }
+/* one-minute overview video, opened from the hero */
+.button-note { color: var(--muted); font-weight: 500; font-size: .8rem; }
+.video-dialog { width: min(1100px, 94vw); max-height: 94vh; padding: 0; border: 0; border-radius: 12px; background: #000; color: #fff; overflow: visible; }
+.video-dialog::backdrop { background: rgba(10, 8, 16, .78); }
+.video-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+.video-close { position: absolute; top: -44px; right: 0; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.video-close:hover { background: rgba(255, 255, 255, .28); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -395,6 +402,7 @@ footer.container { display: flex; flex-wrap: wrap; align-items: center; justify-
       <div class="hero-actions">
         <a class="button" href="https://arxiv.org/pdf/2611.33560"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3h8l4 4v14H6V3Z M14 3v5h4 M9 12h6 M9 16h6"/></svg>Paper</a>
         <a class="button primary" href="https://github.com/lmsdss/Skeptic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 8 5 12l4 4 M15 8l4 4-4 4"/></svg>Code</a>
+        <a class="button" id="video-open" href="https://wenfangsun.cn/data/skeptic-promo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>Video <span class="button-note">1 min</span></a>
         <a class="button quiet" href="#cases">Watch rollouts</a>
       </div>
 
@@ -657,6 +665,28 @@ footer.container { display: flex; flex-wrap: wrap; align-items: center; justify-
   <p><a href="https://github.com/lmsdss/Skeptic">github.com/lmsdss/Skeptic</a> · Apache-2.0</p>
 </footer>
 
+<dialog class="video-dialog" id="video-dialog" aria-label="Skeptic in one minute">
+  <button type="button" class="video-close" id="video-close" aria-label="Close video">×</button>
+  <video id="video-player" controls playsinline preload="none" poster="assets/video-cover.jpg"></video>
+</dialog>
+
+<script>
+(() => {
+  const open = document.getElementById('video-open');
+  const dlg = document.getElementById('video-dialog');
+  const player = document.getElementById('video-player');
+  if (!open || !dlg || typeof dlg.showModal !== 'function') return; // no <dialog>: the link opens the mp4
+  open.addEventListener('click', e => {
+    e.preventDefault();
+    if (!player.src) player.src = open.href;
+    dlg.showModal();
+    player.play().catch(() => {});
+  });
+  dlg.addEventListener('close', () => player.pause());
+  document.getElementById('video-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+})();
+</script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

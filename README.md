@@ -1,29 +1,29 @@
 # Skeptic: Grounding Failure Diagnosis for Robot Skill Discovery
 
 [![Paper](docs/assets/badge-paper.svg)](https://arxiv.org/abs/2611.33560)
-[![Project Page](docs/assets/badge-project.svg)](https://wenfangsun.cn/Skeptic/)
+[![Project Page](docs/assets/badge-project.svg)](https://wenfangsun.com/Skeptic/)
 
 Skeptic is a training-free protocol for robot skill discovery. It diagnoses failures using measured action outcomes and admits a skill only when its source program meets a development-success threshold and an independent verifier reproduces the repair.
 
 ## Video
 
 <p align="center">
-  <a href="https://wenfangsun.cn/data/skeptic-promo.mp4">
+  <a href="https://wenfangsun.com/data/skeptic-promo.mp4">
     <img src="docs/assets/video-cover.jpg" width="768" alt="Play the one-minute Skeptic video. Opening frame: an agent claimed the drawer hit a mechanical stop, while the measured gripper width shows the jaws closed on nothing.">
   </a>
 </p>
 
-A one-minute overview: three tasks where ASPIRE gives up and Skeptic succeeds, the two components, and the results. [Explore the interactive rollouts](https://wenfangsun.cn/Skeptic/#cases)
+A one-minute overview: three tasks where ASPIRE gives up and Skeptic succeeds, the two components, and the results. [Explore the interactive rollouts](https://wenfangsun.com/Skeptic/#cases)
 
 ## Method and results
 
 <p align="center">
-  <a href="https://wenfangsun.cn/Skeptic/#method">
+  <a href="https://wenfangsun.com/Skeptic/#method">
     <img src="docs/assets/method.png" width="768" alt="Skeptic’s method. A grounded event log records action effects to guide repair. A proposed skill is added only when its source program succeeds on at least 8 of 15 development seeds and an independent verifier reproduces the repair.">
   </a>
 </p>
 
-On **80 LIBERO-Pro tasks**, held-out success rose from **63.4% to 78.3%** with the same frozen model and program revision budget. Across **60 audited tasks**, the mean number of tasks with a false impossibility judgment fell from **19.5 to 8.5 per campaign**. [See the results breakdown](https://wenfangsun.cn/Skeptic/#results)
+On **80 LIBERO-Pro tasks**, held-out success rose from **63.4% to 78.3%** with the same frozen model and program revision budget. Across **60 audited tasks**, the mean number of tasks with a false impossibility judgment fell from **19.5 to 8.5 per campaign**. [See the results breakdown](https://wenfangsun.com/Skeptic/#results)
 
 ## What this repository covers
 
